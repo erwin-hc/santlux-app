@@ -417,6 +417,7 @@ export function TabsProducao({ data }: TabsProducaoProps) {
 
                       const getQuantAcessorios = () =>
                         itensDoPedido
+                          .filter((item) => item.setor_ppm !== "ESP")
                           .filter((item) =>
                             item.tp
                               ?.toUpperCase()
