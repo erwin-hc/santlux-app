@@ -26,6 +26,7 @@ import { Cable, CalendarCog, Eye, ListTodo, Package, Truck, User } from "lucide-
 import { useModal as useModalHook } from "@/providers/modal-provider";
 import { useIsAdmin } from "@/hooks/use-admin";
 import Link from "next/link";
+import { ColumnGrouping } from "@tanstack/react-table";
 
 interface TabsProducaoProps {
   data: PedidosType[];
@@ -118,8 +119,9 @@ export function TabsProducao({ data }: TabsProducaoProps) {
           .reduce((acc, item) => acc + Number(item.quant || 0), 0);
 
         const totalAcessorios = filteredData
+          .filter((item) => item.setor_ppm !== "ESP")
           .filter((item) => item.tp?.toUpperCase().includes("B") || item.tp?.toUpperCase().includes("C"))
-          .reduce((acc, item) => acc + Number(item.quant || 0), 0)  
+          .reduce((acc, item) => acc + Number(item.quant || 0), 0)
 
         return (
           <TabsContent key={formattedTabDate} value={formattedTabDate}>
