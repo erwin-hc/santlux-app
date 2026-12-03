@@ -257,7 +257,7 @@ export const columns: ColumnDef<TypePedidos>[] = [
     cell: ({ row, table }) => {
       const meta = table.options.meta;
       const isAdmin = meta?.isAdmin;
-      const os = row.original.os;
+      const os = row.original.os?.trim();
       const url = `https://www.mercadolivre.com.br/vendas/${os}/detalhe`;
 
       if (!os) return;
